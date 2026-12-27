@@ -1,7 +1,5 @@
 # Machopo's nightly builds
 
-> Nothing is published here yet: this is still being set up.
-
 [Machopo](https://github.com/machopo/machopo) is an experimental web browser. Each [release](https://github.com/machopo/nightly-builds/releases) here is what its `main` was on that day, built for macOS (Apple silicon), Windows 11 (x86-64) and Linux (x86-64). It is tried only for whether it runs: don't use it as your main browser.
 
 **To download the newest, go to [machopo.org/download](https://machopo.org/download/)**, which also says what it needs and how to open it the first time.

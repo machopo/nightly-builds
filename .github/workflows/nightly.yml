@@ -12,6 +12,6 @@ jobs:
   nightly:
     permissions:
       contents: write
-    uses: machopo/machopo/.github/workflows/nightly-release.yml@0271
+    uses: machopo/machopo/.github/workflows/nightly-release.yml@main
     with:
       publish: true
