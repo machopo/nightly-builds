@@ -1,0 +1,17 @@
+# Publishes the machopo of the day as a release here. What it does is all in
+# machopo's own repository, beside the code it packs: this says only when, and
+# lends it the right to write to this repository.
+name: Nightly
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  nightly:
+    permissions:
+      contents: write
+    uses: machopo/machopo/.github/workflows/nightly-release.yml@0271
+    with:
+      publish: true
