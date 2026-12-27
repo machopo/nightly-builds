@@ -4,6 +4,10 @@
 name: Nightly
 
 on:
+  schedule:
+    # Early in the UTC day that a release is named for: GitHub may start this
+    # many hours late, and past midnight it would take the next day's name.
+    - cron: "23 1 * * *"
   workflow_dispatch:
 
 permissions: {}
