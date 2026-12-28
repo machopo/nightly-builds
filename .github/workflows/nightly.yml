@@ -24,10 +24,9 @@ jobs:
     uses: machopo/machopo/.github/workflows/nightly-release.yml@main
     with:
       publish: ${{ github.event_name == 'schedule' || inputs.publish }}
-      # Not every day's yet: only those started by hand, until one has passed.
-      sign: ${{ github.event_name != 'schedule' }}
-    # They are in the environment `signing`, which only the job that signs is
-    # in: it reads them there, but only those that are named here.
+      sign: true
+    # They are in the environment `signing`, which only the job that builds
+    # macOS's is in: it reads them there, but only those that are named here.
     secrets:
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
