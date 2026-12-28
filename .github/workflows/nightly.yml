@@ -1,6 +1,6 @@
 # Publishes the machopo of the day as a release here. What it does is all in
 # machopo's own repository, beside the code it packs: this says only when, and
-# lends it the right to write to this repository.
+# lends it the right to write to this repository and the keys that sign.
 name: Nightly
 
 on:
@@ -9,6 +9,11 @@ on:
     # many hours late, and past midnight it would take the next day's name.
     - cron: "23 1 * * *"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish what is built, rather than only try it
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -18,4 +23,14 @@ jobs:
       contents: write
     uses: machopo/machopo/.github/workflows/nightly-release.yml@main
     with:
-      publish: true
+      publish: ${{ github.event_name == 'schedule' || inputs.publish }}
+      # Not every day's yet: only those started by hand, until one has passed.
+      sign: ${{ github.event_name != 'schedule' }}
+    # They are in the environment `signing`, which only the job that signs is
+    # in: it reads them there, but only those that are named here.
+    secrets:
+      MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+      NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+      NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
