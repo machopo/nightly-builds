@@ -28,11 +28,13 @@ jobs:
     with:
       publish: ${{ github.event_name == 'schedule' || inputs.publish }}
       sign: true
-    # They are in the environment `signing`, which only the job that builds
-    # macOS's is in: it reads them there, but only those that are named here.
+    # They are in the environments `signing`, which only the job that builds
+    # macOS's is in, and `linux-signing`, which only the one that signs the
+    # Flatpak is in: those read them there, but only what is named here.
     secrets:
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
       NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
       NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
       NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
+      FLATPAK_KEY: ${{ secrets.FLATPAK_KEY }}
