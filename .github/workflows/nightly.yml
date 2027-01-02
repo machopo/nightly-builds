@@ -21,6 +21,9 @@ jobs:
   nightly:
     permissions:
       contents: write
+      # To serve Linux's Flatpak on this repository's GitHub Pages.
+      pages: write
+      id-token: write
     uses: machopo/machopo/.github/workflows/nightly-release.yml@main
     with:
       publish: ${{ github.event_name == 'schedule' || inputs.publish }}
